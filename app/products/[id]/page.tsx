@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getProduct, products } from "@/lib/products";
 import { formatPrice } from "@/lib/pricing";
 import { AddToCart } from "./purchase";
+import { Reviews } from "./reviews";
 export function generateStaticParams() {
   return products.map(({ id }) => ({ id }));
 }
@@ -30,6 +31,7 @@ export default async function ProductPage({
           <AddToCart id={p.id} />
         </div>
       </div>
+      <Reviews productId={p.id} sampleReviews={p.reviews ?? []} />
     </main>
   );
 }
