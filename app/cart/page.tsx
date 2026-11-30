@@ -55,11 +55,15 @@ export default function CartPage() {
                     />
                     <button
                       aria-label={`Increase ${p.name} quantity`}
+                      disabled={quantity >= p.stock}
                       onClick={() => change(id, quantity + 1)}
                     >
                       +
                     </button>
                   </div>
+                  {quantity >= p.stock && (
+                    <p className="stock-note">Only {p.stock} in stock</p>
+                  )}
                 </div>
                 <strong className="line-price">
                   {formatPrice(lineTotal({ unitPrice: p.price, quantity }))}
