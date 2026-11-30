@@ -5,6 +5,8 @@ export type Product = {
   description: string;
   icon: string;
   tone: string;
+  /** Units on hand. */
+  stock: number;
 };
 export const products: Product[] = [
   {
@@ -15,6 +17,7 @@ export const products: Product[] = [
       "A quiet start to the morning. Hand-finished stoneware with a soft glaze.",
     icon: "☕",
     tone: "clay",
+    stock: 12,
   },
   {
     id: "linen-napkins",
@@ -23,6 +26,7 @@ export const products: Product[] = [
     description: "Everyday linen, made to last. Set of two.",
     icon: "▧",
     tone: "linen",
+    stock: 4,
   },
   {
     id: "glass-carafe",
@@ -31,6 +35,7 @@ export const products: Product[] = [
     description: "Lightweight clear glass for the table.",
     icon: "◌",
     tone: "glass",
+    stock: 0,
   },
   {
     id: "taper-candles",
@@ -39,6 +44,7 @@ export const products: Product[] = [
     description: "A little light for any evening. Set of two.",
     icon: "♢",
     tone: "candle",
+    stock: 5,
   },
   {
     id: "oak-board",
@@ -47,6 +53,7 @@ export const products: Product[] = [
     description: "Solid oak, softly rounded for sharing.",
     icon: "▱",
     tone: "oak",
+    stock: 20,
   },
   {
     id: "cotton-throw",
@@ -55,6 +62,7 @@ export const products: Product[] = [
     description: "A soft layer for slower days.",
     icon: "▤",
     tone: "cotton",
+    stock: 1,
   },
 ];
 export const getProduct = (id: string) => products.find((p) => p.id === id);

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "@/lib/products";
 import { formatPrice } from "@/lib/pricing";
+import { StockBadge } from "@/app/stock-badge";
 import { AddToCart } from "./purchase";
 export function generateStaticParams() {
   return products.map(({ id }) => ({ id }));
@@ -27,7 +28,8 @@ export default async function ProductPage({
           <h1>{p.name}</h1>
           <p className="detail-price">{formatPrice(p.price)}</p>
           <p>{p.description}</p>
-          <AddToCart id={p.id} />
+          <StockBadge stock={p.stock} />
+          <AddToCart id={p.id} stock={p.stock} />
         </div>
       </div>
     </main>

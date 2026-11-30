@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { products } from "@/lib/products";
 import { formatPrice } from "@/lib/pricing";
+import { StockBadge } from "./stock-badge";
 export default function Home() {
   return (
     <main className="container">
@@ -30,6 +31,7 @@ export default function Home() {
                   <span>{formatPrice(p.price)}</span>
                 </div>
                 <p>{p.description}</p>
+                <StockBadge stock={p.stock} />
               </Link>
             </li>
           ))}
