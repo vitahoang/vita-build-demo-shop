@@ -5,10 +5,12 @@ export type Product = {
   description: string;
   icon: string;
   tone: string;
+  category: string;
 };
 export const products: Product[] = [
   {
     id: "stoneware-mug",
+    category: "Drinkware",
     name: "Stoneware mug",
     price: 2400,
     description:
@@ -18,6 +20,7 @@ export const products: Product[] = [
   },
   {
     id: "linen-napkins",
+    category: "Textiles",
     name: "Linen napkins",
     price: 1800,
     description: "Everyday linen, made to last. Set of two.",
@@ -26,6 +29,7 @@ export const products: Product[] = [
   },
   {
     id: "glass-carafe",
+    category: "Drinkware",
     name: "Glass carafe",
     price: 3800,
     description: "Lightweight clear glass for the table.",
@@ -34,6 +38,7 @@ export const products: Product[] = [
   },
   {
     id: "taper-candles",
+    category: "Tableware",
     name: "Taper candles",
     price: 1600,
     description: "A little light for any evening. Set of two.",
@@ -42,6 +47,7 @@ export const products: Product[] = [
   },
   {
     id: "oak-board",
+    category: "Tableware",
     name: "Oak serving board",
     price: 4600,
     description: "Solid oak, softly rounded for sharing.",
@@ -50,6 +56,7 @@ export const products: Product[] = [
   },
   {
     id: "cotton-throw",
+    category: "Textiles",
     name: "Cotton throw",
     price: 5800,
     description: "A soft layer for slower days.",
