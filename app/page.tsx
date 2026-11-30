@@ -1,6 +1,4 @@
-import Link from "next/link";
-import { products } from "@/lib/products";
-import { formatPrice } from "@/lib/pricing";
+import { ProductBrowser } from "./product-browser";
 export default function Home() {
   return (
     <main className="container">
@@ -18,22 +16,7 @@ export default function Home() {
           <h2>Everyday favorites</h2>
           <p>Made to be used, kept, and enjoyed.</p>
         </div>
-        <ul aria-label="Products" className="product-list">
-          {products.map((p) => (
-            <li key={p.id}>
-              <Link className="product-link" href={`/products/${p.id}`}>
-                <div className={`product-art ${p.tone}`} aria-hidden="true">
-                  <span>{p.icon}</span>
-                </div>
-                <div className="product-copy">
-                  <h3>{p.name}</h3>
-                  <span>{formatPrice(p.price)}</span>
-                </div>
-                <p>{p.description}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ProductBrowser />
       </section>
     </main>
   );
