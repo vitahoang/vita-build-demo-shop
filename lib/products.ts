@@ -5,6 +5,8 @@ export type Product = {
   description: string;
   icon: string;
   tone: string;
+  /** Ids of products suggested as "Frequently bought together". */
+  boughtTogether?: string[];
 };
 export const products: Product[] = [
   {
@@ -15,6 +17,7 @@ export const products: Product[] = [
       "A quiet start to the morning. Hand-finished stoneware with a soft glaze.",
     icon: "☕",
     tone: "clay",
+    boughtTogether: ["linen-napkins", "glass-carafe", "oak-board", "taper-candles"],
   },
   {
     id: "linen-napkins",
@@ -23,6 +26,7 @@ export const products: Product[] = [
     description: "Everyday linen, made to last. Set of two.",
     icon: "▧",
     tone: "linen",
+    boughtTogether: ["stoneware-mug", "taper-candles"],
   },
   {
     id: "glass-carafe",
@@ -31,6 +35,7 @@ export const products: Product[] = [
     description: "Lightweight clear glass for the table.",
     icon: "◌",
     tone: "glass",
+    boughtTogether: ["stoneware-mug", "oak-board"],
   },
   {
     id: "taper-candles",
@@ -39,6 +44,7 @@ export const products: Product[] = [
     description: "A little light for any evening. Set of two.",
     icon: "♢",
     tone: "candle",
+    boughtTogether: ["linen-napkins", "stoneware-mug"],
   },
   {
     id: "oak-board",
@@ -47,6 +53,7 @@ export const products: Product[] = [
     description: "Solid oak, softly rounded for sharing.",
     icon: "▱",
     tone: "oak",
+    boughtTogether: ["stoneware-mug", "glass-carafe"],
   },
   {
     id: "cotton-throw",
@@ -58,3 +65,22 @@ export const products: Product[] = [
   },
 ];
 export const getProduct = (id: string) => products.find((p) => p.id === id);
+
+export const MAX_FREQUENTLY_BOUGHT_TOGETHER = 3;
+
+/** Suggested products for `id`: known, unique, never `id` itself, at most 3. */
+export function getFrequentlyBoughtTogether(
+  id: string,
+  catalog: Product[] = products,
+): Product[] {
+  const ids = catalog.find((p) => p.id === id)?.boughtTogether ?? [];
+  const seen = new Set<string>([id]);
+  const result: Product[] = [];
+  for (const other of ids) {
+    const product = catalog.find((p) => p.id === other);
+    if (!product || seen.has(other)) continue;
+    seen.add(other);
+    result.push(product);
+  }
+  return result.slice(0, MAX_FREQUENTLY_BOUGHT_TOGETHER);
+}
