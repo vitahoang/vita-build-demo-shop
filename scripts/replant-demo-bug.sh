@@ -1,9 +1,15 @@
 #!/bin/sh
 # Puts the demo's cart-total bug back after a fix has removed it (the total ignores quantity).
 # Safe to run any number of times: if the bug is already planted, nothing changes.
-# It edits the working tree only. Commit and push the result yourself.
+# It edits the working tree only. Run it on a branch from staging, then open a pull request into staging:
+# main holds only releases, so the bug reaches production with the next one.
 set -eu
 cd "$(dirname "$0")/.."
+
+if [ "$(git branch --show-current)" = main ] && git rev-parse --verify --quiet refs/remotes/origin/staging >/dev/null; then
+  echo "main holds only releases: switch to a branch from staging first (see qa/README.md)" >&2
+  exit 1
+fi
 
 node - <<'NODE'
 const fs = require("node:fs");

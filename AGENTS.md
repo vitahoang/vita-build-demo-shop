@@ -13,3 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Run `npm ci`, then `npm run dev` for the app. Run `npm test` for pricing unit tests, `npm run e2e` for Playwright, and `npm run lint`, `npm run typecheck`, and `npm run build` before a PR. If Chromium is missing, run `npx playwright install chromium`.
 
 The cart total intentionally ignores quantity. Do not silently fix this defect: it is the seeded bug for Vita Build's QA flow. `lib/pricing.test.ts` has one skipped case documenting the expected result. For a QA task, reproduce it in the browser and capture evidence.
+
+`staging` is the default branch and takes the pull requests; `main` holds only releases, so never commit to it by hand. Until `staging` exists, pull requests go to `main`.
+
+`qa/suite/` holds one Playwright spec per case in `qa/test-cases/` and runs against a deployed shop (see `qa/README.md`). CI does not run it: TC-103 fails on the seeded bug.
