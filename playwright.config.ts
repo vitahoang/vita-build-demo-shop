@@ -15,7 +15,8 @@ export default defineConfig({
   webServer: process.env.BASE_URL
     ? undefined
     : {
-        command: `npm run dev -- --port ${port}`,
+        // CI has already built the app, and a cold dev server is slow enough to fail tests at random.
+        command: `npm run ${process.env.CI ? "start" : "dev"} -- --port ${port}`,
         url: `http://localhost:${port}`,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
